@@ -7,7 +7,7 @@ The `ocaml-ctypes` library ("`ctypes`" for short) provides OCaml functions for d
 The easiest way to install `ctypes` is to use [opam](http://opam.ocamlpro.com/).  Once you have `opam` installed, running the following command installs the library:
 
 
-    opam install ocaml-ctypes
+    opam install ctypes
 
 
 ## Getting started

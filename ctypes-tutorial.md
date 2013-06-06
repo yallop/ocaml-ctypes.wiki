@@ -288,7 +288,7 @@ As before we can create a wrapper to make `gettimeofday` easier to use.  The fun
 (* val gettimeofday : unit -> float *)
 let gettimeofday' () =
   let tv = make timeval in
-  gettimeofday (addr tv) (from_voidp timezone null);
+  ignore (gettimeofday (addr tv) (from_voidp timezone null));
   let secs = getf tv tv_sec
   and usecs = getf tv tv_usec in
   Signed.Long.(Pervasives.

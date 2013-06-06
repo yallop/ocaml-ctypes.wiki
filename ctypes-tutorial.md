@@ -4,11 +4,19 @@ The `ocaml-ctypes` library ("`ctypes`" for short) provides OCaml functions for d
 
 ## Installing the library
 
+Before installing `ctypes`, you should ensure that you have [libffi](http://sourceware.org/libffi/) installed on your system.
+
 The easiest way to install `ctypes` is to use [opam](http://opam.ocamlpro.com/).  Once you have `opam` installed, running the following command installs the library:
 
 
     opam install ctypes
 
+The code in this tutorial can be run interactively.  To load `ctypes`, start OCaml by running the `ocaml` command, then load the library as follows:
+
+```
+#use "topfind";;
+#require "ctypes.foreign";;
+```
 
 ## Getting started
 

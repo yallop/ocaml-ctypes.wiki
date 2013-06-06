@@ -81,7 +81,7 @@ Now we can create a timer function that calls `time` twice to measure the execut
 
 
 ``` ocaml
-(* val measure_execution_time : (unit -> unit) -> double *)
+(* val measure_execution_time : (unit -> unit) -> float *)
 let measure_execution_time timed_function =
   let start_time = time' () in
   let () = timed_function () in
@@ -265,7 +265,7 @@ We don't need to create `struct timezone` values, so we can leave this struct as
 Now we're ready to bind to `gettimeofday`:
 
 ``` ocaml
-(* val gettimeofday : timeval ptr -> timezone structure ptr -> int *)
+(* val gettimeofday : timeval structure ptr -> timezone structure ptr -> int *)
 let gettimeofday = foreign "gettimeofday"
     (ptr timeval @-> ptr timezone @-> returning_checking_errno int)
 ```
@@ -347,14 +347,14 @@ As before, let's define a wrapper function to make `qsort` easier to use.  The s
 
 
 ``` ocaml
-let qsort' arr compare =
+let qsort' arr cmp =
   let open Unsigned.Size_t in
   let ty = Array.element_type arr in
   let len = of_int (Array.length arr) in
   let elsize = of_int (sizeof ty) in
   let start = to_voidp (Array.start arr) in
-  let cmp l r = compare (!@ (from_voidp ty l)) (!@ (from_voidp ty r)) in
-    qsort start len elsize cmp
+  let compare l r = cmp (!@ (from_voidp ty l)) (!@ (from_voidp ty r)) in
+    qsort start len elsize compare
 ```
 
 
@@ -370,7 +370,7 @@ Using `qsort'` to sort arrays is straightforward.  First, we'll use `Array.of_li
 
 
 ``` ocaml
-let arr = Array.of_list int [5;3;1;2;4];;
+let arr = Array.of_list int [5;3;1;2;4]
 ```
 
 

@@ -94,7 +94,7 @@ let measure_execution_time timed_function =
   let start_time = time' () in
   let () = timed_function () in
   let end_time = time' () in
-  difftime start_time end_time
+  difftime end_time start_time
 ```
 
 The `measure_execution_time` function has a problem: on many systems it uses a resolution of seconds, which may not be sufficiently precise.  In a later section we'll look at how to refine the function to use a more precise timer.
@@ -304,7 +304,7 @@ let measure_execution_time timed_function =
   let start_time = gettimeofday' () in
   let () = timed_function () in
   let end_time = gettimeofday' () in
-  start_time -. end_time
+  end_time -. start_time
 ```
 
 

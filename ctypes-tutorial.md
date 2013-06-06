@@ -402,4 +402,4 @@ Array.to_list arr
 
 ## Further examples
 
-The `ctypes` distribution contains a number of larger scale examples, including bindings to the POSIX `fts` API and a `ctypes` variant of the `ncurses` C extension from the OCaml manual.
+The `ctypes` distribution contains a number of larger scale examples, including [bindings to the POSIX `fts` API](https://github.com/ocamllabs/ocaml-ctypes/tree/master/examples/fts) and [a `ctypes` variant of the `curses` C extension](https://github.com/ocamllabs/ocaml-ctypes/tree/master/examples/ncurses) from the [OCaml manual](http://caml.inria.fr/pub/docs/manual-ocaml/manual033.html#toc147).

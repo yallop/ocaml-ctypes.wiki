@@ -214,7 +214,7 @@ val string_of_char_ptr : char ptr -> string
 val char_ptr_of_string : string -> char ptr
 
 (* val string : string typ *)
-let string = view ~read:string_of_char_ptr ~write:char_ptr_of_string (char ptr)
+let string = view ~read:string_of_char_ptr ~write:char_ptr_of_string (ptr char)
 ```
 
 Views can often make slightly awkward C types easier to use.  The `ctypes` distribution includes type values `ptr_opt` and `funptr_opt` that map possibly-null pointers into option values.

@@ -254,7 +254,7 @@ let () = seal timeval
 ```
 
 
-The first line defines a new OCaml type `typeval` that we'll use to instantiate the parameterised `structure` type.  Creating a new OCaml type to reflect the underlying C type in this way means that the structure we define will be incompatible with other structures in the program, which helps to avoid errors.
+The first line defines a new OCaml type `timeval` that we'll use to instantiate the parameterised `structure` type.  Creating a new OCaml type to reflect the underlying C type in this way means that the structure we define will be incompatible with other structures in the program, which helps to avoid errors.
 
 The second line calls `structure`, which creates the new structure type.  At this point the structure type is incomplete, so we can add fields, but cannot yet create structure values.  Once we seal the structure the situation is reversed: we will be able to create values, but adding fields to a sealed structure is an error.
 

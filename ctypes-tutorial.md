@@ -274,12 +274,12 @@ Now we're ready to bind to `gettimeofday`:
 
 ``` ocaml
 (* val gettimeofday : timeval structure ptr -> timezone structure ptr -> int *)
-let gettimeofday = foreign "gettimeofday"
-    (ptr timeval @-> ptr timezone @-> returning_checking_errno int)
+let gettimeofday = foreign "gettimeofday" ~check_errno:true
+    (ptr timeval @-> ptr timezone @-> returning int)
 ```
 
 
-There's one new feature here: the `returning_checking_errno` function behaves like `returning`, except that it checks whether the bound C function modifies the C error flag `errno`.  Changes to  `errno` are mapped into exceptions.
+There's one new feature here: the `~check_errno:true` optional argument makes `returning` check whether the bound C function modifies the C error flag `errno`.  Changes to  `errno` are mapped into exceptions.
 
 As before we can create a wrapper to make `gettimeofday` easier to use.  The functions `make`, `addr` and `getf` respectively create a structure value, retrieve the address of a structure value, and retrieve the value of a field.
  

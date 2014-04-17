@@ -218,7 +218,7 @@ val char_ptr_of_string : string -> char ptr
 let string = view ~read:string_of_char_ptr ~write:char_ptr_of_string (ptr char)
 ```
 
-Views can often make slightly awkward C types easier to use.  The `ctypes` distribution includes type values `ptr_opt` and `funptr_opt` that map possibly-null pointers into option values.
+Views can often make slightly awkward C types easier to use.  The `ctypes` distribution includes type values `ptr_opt`, `string_opt` and `funptr_opt` that map possibly-null pointers into option values.
 
 
 ## Structs and unions
@@ -249,8 +249,8 @@ Using `ctypes` we can describe this type as follows:
 ``` ocaml
 type timeval
 let timeval : timeval structure typ = structure "timeval"
-let tv_sec  = timeval *:* long 
-let tv_usec = timeval *:* long 
+let tv_sec  = field timeval "tv_sec" long 
+let tv_usec = field timeval "tv_usec" long 
 let () = seal timeval
 ```
 
@@ -358,10 +358,10 @@ As before, let's define a wrapper function to make `qsort` easier to use.  The s
 ``` ocaml
 let qsort' arr cmp =
   let open Unsigned.Size_t in
-  let ty = Array.element_type arr in
-  let len = of_int (Array.length arr) in
+  let ty = CArray.element_type arr in
+  let len = of_int (CArray.length arr) in
   let elsize = of_int (sizeof ty) in
-  let start = to_voidp (Array.start arr) in
+  let start = to_voidp (CArray.start arr) in
   let compare l r = cmp (!@ (from_voidp ty l)) (!@ (from_voidp ty r)) in
     qsort start len elsize compare
 ```
@@ -371,23 +371,23 @@ Our wrapper function has the following type:
 
 
 ``` ocaml
-val qsort' : 'a array -> ('a -> 'a -> int) -> unit
+val qsort' : 'a carray -> ('a -> 'a -> int) -> unit
 ```
 
 
-Using `qsort'` to sort arrays is straightforward.  First, we'll use `Array.of_list` to create a C array:
+Using `qsort'` to sort arrays is straightforward.  First, we'll use `CArray.of_list` to create a C array:
 
 
 ``` ocaml
-let arr = Array.of_list int [5;3;1;2;4]
+let arr = CArray.of_list int [5;3;1;2;4]
 ```
 
 
-We can sort the array using `Pervasives.compare`, and inspect the result using `Array.to_list`:
+We can sort the array using `Pervasives.compare`, and inspect the result using `CArray.to_list`:
 
 ``` ocaml
 qsort' arr Pervasives.compare
-Array.to_list arr
+CArray.to_list arr
 (* => [1; 2; 3; 4; 5] *)
 ```
 
@@ -397,7 +397,7 @@ Let's reverse the ordering:
 
 ``` ocaml
 qsort' arr (fun l r -> - compare l r)
-Array.to_list arr
+CArray.to_list arr
 (* [5; 4; 3; 2; 1] *)
 ```
 

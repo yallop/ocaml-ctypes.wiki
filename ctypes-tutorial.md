@@ -16,6 +16,7 @@ The code in this tutorial can be run interactively.  To load `ctypes`, start OCa
 ```
 #use "topfind";;
 #require "ctypes.foreign";;
+#require "ctypes.top";;
 ```
 
 ## Getting started

@@ -153,6 +153,23 @@ If you find a bug, or would like to propose or contribute a new feature, please 
 
 ### Structs and unions
 #### <a name="incomplete-types"/> How can I declare an incomplete type?
+
+Incomplete types are the closest thing C has to abstract types.  The following declaration declares an incomplete type `struct foo`:
+
+```C
+struct foo;
+```
+
+If this is the only declaration in scope for `struct foo` then the C compiler will reject code that attempts to make use of the representation.  For example, without a full declaration in scope there's no way to access members, depend on the size (whether directly as with `sizeof`, or indirectly as with pointer arithmetic), or allocate objects of type `struct foo` "on the stack".
+
+The ctypes equivalent of the incomplete declaration above is a call to [`structure`](http://ocamllabs.github.io/ocaml-ctypes/Ctypes.html#VALstructure) without a corresponding call to [`seal`](http://ocamllabs.github.io/ocaml-ctypes/Ctypes.html#VALstructure):
+
+```ocaml
+let foo = structure "foo"
+```
+
+As in C, you won't be able to access members or compute the size of an incomplete type such as `foo`.
+
 #### <a name="bit-fields"/> How can I represent structures with bit-field members?
 #### <a name="struct-layout"/> How does ctypes handle struct layout?
 #### <a name="packed-structs"/> How can I represent packed structs?

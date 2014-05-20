@@ -123,6 +123,14 @@ C values are also printed out, in a form similar to C's initializer syntax.  Her
 
 ## Support and documentation
 #### <a name="documentation"/> What ctypes documentation is available?
+
+* There is a [tutorial on the wiki](https://github.com/ocamllabs/ocaml-ctypes/wiki/ctypes-tutorial)
+* [Real World OCaml Chapter 19](https://realworldocaml.org/v1/en/html/foreign-function-interface.html) has a more extensive tutorial.
+* The [API documentation](http://ocamllabs.github.io/ocaml-ctypes/) describes each ctypes type and function. 
+* If you want to understand a particular feature the [unit tests](https://github.com/ocamllabs/ocaml-ctypes/tree/master/tests) are often a useful starting point.
+* The [examples in the distribution](https://github.com/ocamllabs/ocaml-ctypes/tree/master/examples) show how to write larger-scale bindings to C code.
+* A number of real-world examples of ctypes bindings are available: see [Who is using ctypes?](#who-using)
+
 #### <a name="support"/> Where can I get support for ctypes?
 
 There's a mailing list hosted on [lists.ocaml.org](http://lists.ocaml.org) and mirrored on [gmane](http://gmane.org/):
@@ -133,6 +141,8 @@ There's a mailing list hosted on [lists.ocaml.org](http://lists.ocaml.org) and m
 If you find a bug, or would like to propose or contribute a new feature, please visit the [GitHub issue tracker](https://github.com/ocamllabs/ocaml-ctypes/issues)
 
 #### <a name="who-using"/> Who is using ctypes?
+
+The [ctypes OPAM page](http://opam.ocaml.org/packages/ctypes/ctypes.0.2.3/) lists a number of packages that use ctypes.
 
 ## Questions about C types
 

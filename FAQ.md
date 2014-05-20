@@ -291,6 +291,9 @@ As in C, you won't be able to access members or compute the size of an incomplet
 #### <a name="casts"/> How can I cast between types?
 #### <a name="globals"/> How can I access global C variables?
 #### <a name="c-plus-plus"/> How can I bind to C++ code?
+
+The easiest approach is to provide a C-compatible interface by using [extern "C"](http://c-faq.com/misc/mixlang.html) declarations in your C++ code.  If you're not able to modify the C++ code you may be able to perform [name mangling by hand](http://lists.xenproject.org/archives/html/mirageos-devel/2014-05/msg00062.html).  There is an [issue open](https://github.com/ocamllabs/ocaml-ctypes/issues/32) proposing adding support for binding C++ libraries to ctypes.
+
 #### <a name="exposing-ocaml-code-to-c"/> How can I expose OCaml code to C?
 #### <a name="improving-performance"/> How can I improve the performance of my ctypes code?
 

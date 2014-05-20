@@ -1,4 +1,3 @@
-
 ### Building and installing ctypes
 * [How can I install ctypes?](#installing)
 * [How should I install libffi on Mac OS X?](#libffi-install)
@@ -14,7 +13,7 @@
 
 ### Support and documentation
 * [What ctypes documentation is available?](#documentation)
-* [Where can I get ctypes support?](#support)
+* [Where can I get support for ctypes?](#support)
 * [Who is using ctypes?](#who-using)
 
 ### Questions about C types
@@ -68,6 +67,54 @@
 
 ## Using ctypes
 #### <a name="toplevel-support"/> How can I print ctypes values in the toplevel?
+
+Use the `ctypes.top` package.  Loading the package installs printers for various ctypes values.  You can load the package using Findlib's `#require` directive:
+
+```ocaml
+# #use "topfind";;
+- : unit = ()
+Findlib has been successfully loaded. Additional directives:
+  #require "package";;      to load a package
+  #list;;                   to list the available packages
+  #camlp4o;;                to load camlp4 (standard syntax)
+  #camlp4r;;                to load camlp4 (revised syntax)
+  #predicates "p,q,...";;   to set these predicates
+  Topfind.reset();;         to force that packages will be reloaded
+  #thread;;                 to enable threads
+
+- : unit = ()
+# #require "ctypes.top";;
+$HOME/.opam/4.01.0/lib/ocaml/unix.cma: loaded
+$HOME/.opam/4.01.0/lib/ocaml/bigarray.cma: loaded
+$HOME/.opam/4.01.0/lib/ocaml/str.cma: loaded
+$HOME/.opam/4.01.0/lib/ctypes: added to search path
+$HOME/.opam/4.01.0/lib/ctypes/ctypes.cma: loaded
+$HOME/.opam/4.01.0/lib/ctypes/ctypes-top.cma: loaded
+# open Ctypes;;
+```
+
+Once the package is loaded, the results of expressions that evaluate to C type descriptions are printed using C declaration syntax.  For example, the type "array of 10 floats" is printed as `float[10]`:
+
+```ocaml
+# array 10 float;;
+- : float carray typ = float[10]
+```
+
+and the type "function accepting two ints and returning a pointer to an array of 10 chars" is printed as follows:
+
+```ocaml
+# int @-> int @-> returning (ptr (array 10 char));;
+- : (int -> int -> char carray ptr) fn = char(*(int, int))[10]
+```
+
+C values are also printed out, in a form similar to C's initializer syntax.  Here's how ctypes prints an array of three floats:
+
+```ocaml
+# CArray.of_list float [1.0; 2.0; 3.0];;
+- : float carray = { 1, 2, 3 }
+```
+
+
 #### <a name="stubs-build"/> What's the build process for code that uses stub generation ?
 #### <a name="stubs-functors"/> Why does stub generation use functors?
 #### <a name="noalloc-and-float"/> Does stub generation support the "noalloc" and "float" flags?
@@ -76,7 +123,15 @@
 
 ## Support and documentation
 #### <a name="documentation"/> What ctypes documentation is available?
-#### <a name="support"/> Where can I get ctypes support?
+#### <a name="support"/> Where can I get support for ctypes?
+
+There's a mailing list hosted on [lists.ocaml.org](http://lists.ocaml.org) and mirrored on [gmane](http://gmane.org/):
+
+* [http://lists.ocaml.org/listinfo/ctypes](http://lists.ocaml.org/listinfo/ctypes)
+* [http://news.gmane.org/gmane.comp.lang.ocaml.ctypes](http://news.gmane.org/gmane.comp.lang.ocaml.ctypes)
+
+If you find a bug, or would like to propose or contribute a new feature, please visit the [GitHub issue tracker](https://github.com/ocamllabs/ocaml-ctypes/issues)
+
 #### <a name="who-using"/> Who is using ctypes?
 
 ## Questions about C types

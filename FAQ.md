@@ -180,8 +180,37 @@ The [ctypes OPAM page](http://opam.ocaml.org/packages/ctypes/ctypes.0.2.3/) list
 #### <a name="reading-errno"/> How can I bind to functions that set errno?
 
 ### Function pointers
-#### <a name="function-lifetime"/> What is the lifetime of an OCaml function passed to C?
 #### <a name="passing-ocaml-functions-to-c"/> How can I pass OCaml functions to C?
+
+The [`funptr`](http://ocamllabs.github.io/ocaml-ctypes/Foreign.html#VALfunptr) constructor describes a value that appears as a function in OCaml and a function pointer in C.  For example, consider the `qsort` sorting function from the C standard library.  The fourth argument to `qsort` is a function pointer denoting the comparison function to use in the sort:
+
+
+```C
+void qsort(void *base, size_t nmemb, size_t size,
+           int (*compar)(const void *, const void *));
+```
+
+You can describe `qsort` with ctypes as follows: 
+
+```ocaml
+let qsort = foreign "qsort"
+      (ptr void @-> size_t @-> size_t @->
+       funptr (ptr void @-> ptr void @-> returning int) @->
+       returning void)
+```
+
+As the inferred type indicates, the fourth argument on the OCaml side is a regular OCaml function:
+
+```ocaml
+val qsort : unit ptr -> Unsigned.size_t -> Unsigned.size_t ->
+           (unit ptr -> unit ptr -> int) ->
+           unit
+```
+
+The tutorials [on the wiki](tutorial) and in [Real World OCaml](https://realworldocaml.org/v1/en/html/foreign-function-interface.html#passing-functions-to-c) give further details.  There are also complete examples in the [test-cstdlib](https://github.com/ocamllabs/ocaml-ctypes/tree/master/tests/test-cstdlib) and [test-higher_order](https://github.com/ocamllabs/ocaml-ctypes/tree/master/tests/test-higher_order) directories and in [the FTS binding](https://github.com/ocamllabs/ocaml-ctypes/blob/master/examples/fts/foreign/fts.ml) (see `fts_compar`) in the distribution.
+
+#### <a name="function-lifetime"/> What is the lifetime of an OCaml function passed to C?
+
 
 ### Structs and unions
 #### <a name="incomplete-types"/> How can I declare an incomplete type?

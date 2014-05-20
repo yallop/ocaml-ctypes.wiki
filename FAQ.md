@@ -61,9 +61,31 @@
 
 ## Building and installing ctypes
 #### <a name="installing"/> How can I install ctypes?
+
+The easiest way to install ctypes is to use [the OPAM package manager](http://opam.ocaml.org/).  You should first ensure that [libffi](https://sourceware.org/libffi/) is installed using your operating system's package manager, and then type
+
+```bash
+opam install ctypes
+```
+
+If you'd prefer not to use OPAM then you can obtain the source for ctypes from the [releases page](https://github.com/ocamllabs/ocaml-ctypes/releases).  In order to build the source you'll need libffi, [findlib](http://projects.camlcity.org/projects/findlib.html) and a basic Unix-like environment with GNU Make.  In order to run the tests you'll also need [OUnit](http://ounit.forge.ocamlcore.org/).
+
+
 #### <a name="libffi-install"/> How should I install libffi on Mac OS X?
+
+The default version of libffi on Mac OS X 10.8 is too old.   Use [Homebrew](http://brew.sh/) to install a later version.
+
 #### <a name="debug-build"/> How can I build ctypes with debug support?
+
+Build one of the [release packages](https://github.com/ocamllabs/ocaml-ctypes/releases) or the [trunk](https://github.com/ocamllabs/ocaml-ctypes/) from source using the following command:
+
+```
+make DEBUG=true
+```
+
 #### <a name="windows"/> Does ctypes work on Windows?
+
+Ctypes is written in OCaml and standard C, and is intended to work on all common platforms, including Windows.  If you run into problems using ctypes on Windows, please give details on the [issue tracker](https://github.com/ocamllabs/ocaml-ctypes/issues/44).
 
 ## Using ctypes
 #### <a name="toplevel-support"/> How can I print ctypes values in the toplevel?

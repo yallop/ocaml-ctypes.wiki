@@ -138,6 +138,12 @@ C values are also printed out, in a form similar to C's initializer syntax.  Her
 
 
 #### <a name="stubs-build"/> What's the build process for code that uses stub generation ?
+
+There are examples in the [async_ssl][async_ssl] and [lz4][ocaml-lz4] packages.
+
+[async_ssl]: https://github.com/janestreet/async_ssl/blob/master/myocamlbuild.ml
+[ocaml-lz4]: https://github.com/whitequark/ocaml-lz4/blob/master/myocamlbuild.ml
+
 #### <a name="stubs-functors"/> Why does stub generation use functors?
 #### <a name="noalloc-and-float"/> Does stub generation support the "noalloc" and "float" flags?
 #### <a name="no-as-needed"/> What's the purpose of the `-Wl,-no-as-needed` flag?

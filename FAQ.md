@@ -35,6 +35,7 @@
 
 #### Structs and unions
 * [How can I declare an incomplete type?](#incomplete-types)
+* [How can I define a type that refers to itself?](#cyclic-definitions)
 * [How can I represent structures with bit-field members?](#bit-fields)
 * [How does ctypes handle struct layout?](#struct-layout)
 * [How can I represent packed structs?](#packed-structs)
@@ -270,13 +271,39 @@ struct foo;
 
 If this is the only declaration in scope for `struct foo` then the C compiler will reject code that attempts to make use of the representation.  For example, without a full declaration in scope there's no way to access members, depend on the size (whether directly as with `sizeof`, or indirectly as with pointer arithmetic), or allocate objects of type `struct foo` "on the stack".
 
-The ctypes equivalent of the incomplete declaration above is a call to [`structure`](http://ocamllabs.github.io/ocaml-ctypes/Ctypes.html#VALstructure) without a corresponding call to [`seal`](http://ocamllabs.github.io/ocaml-ctypes/Ctypes.html#VALstructure):
+The ctypes equivalent of the incomplete declaration above is a call to [`structure`](http://ocamllabs.github.io/ocaml-ctypes/Ctypes.html#VALstructure) without a corresponding call to [`seal`](http://ocamllabs.github.io/ocaml-ctypes/Ctypes.html#VALseal):
 
 ```ocaml
 let foo = structure "foo"
 ```
 
 As in C, you won't be able to access members or compute the size of an incomplete type such as `foo`.
+
+See also [How can I define a type that refers to itself?](#cyclic-definitions)
+
+#### <a name="cyclic-definitions"/> How can I define a type that refers to itself?
+
+This works much the same as in C.  Here's a typical C definition of a type which refers to itself:
+
+```C
+struct node {
+  struct node *next;
+  int payload;
+};
+```
+
+Breaking this down a little, the first line declares an incomplete type `struct node`, which is in scope for the rest of the definition (and subsequently).  The closing right brace `}` completes the type.  Here's an equivalent ctypes definition:
+
+```C
+let node : [`node] structure typ = structure "node"
+let next = field node "next" (ptr node)
+let payload = field node "payload" int
+let () = seal node
+```
+
+The first line calls [`structure`](http://ocamllabs.github.io/ocaml-ctypes/Ctypes.html#VALstructure) to create an incomplete type and binds it to `node`, which is in scope for the rest of the definition (and subsequently).  The closing call to [`seal`](http://ocamllabs.github.io/ocaml-ctypes/Ctypes.html#VALseal) completes the type.
+
+See also [How can I declare an incomplete type?](#incomplete-types).
 
 #### <a name="bit-fields"/> How can I represent structures with bit-field members?
 #### <a name="struct-layout"/> How does ctypes handle struct layout?

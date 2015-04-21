@@ -9,7 +9,7 @@ Before installing `ctypes`, you should ensure that you have [libffi](http://sour
 The easiest way to install `ctypes` is to use [opam](http://opam.ocamlpro.com/).  Once you have `opam` installed, running the following command installs the library:
 
 
-    opam install ctypes
+    opam install ctypes ctypes-foreign
 
 The code in this tutorial can be run interactively.  To load `ctypes`, start OCaml by running the `ocaml` command, then load the library as follows:
 

@@ -63,7 +63,7 @@
 ## Building and installing ctypes
 #### <a name="installing"/> How can I install ctypes?
 
-The easiest way to install ctypes is to use [the OPAM package manager](http://opam.ocaml.org/).  You should first ensure that [libffi](https://sourceware.org/libffi/) is installed using your operating system's package manager, and then type
+The easiest way to install ctypes is to use [the OPAM package manager](http://opam.ocaml.org/). You should first ensure that [libffi](https://sourceware.org/libffi/) is installed using your operating system's package manager. You'll also need some distribution-specific packages, see [below](#distribution-specific-dep). Then type
 
 ```bash
 opam install ctypes
@@ -71,6 +71,13 @@ opam install ctypes
 
 If you'd prefer not to use OPAM then you can obtain the source for ctypes from the [releases page](https://github.com/ocamllabs/ocaml-ctypes/releases).  In order to build the source you'll need libffi, [findlib](http://projects.camlcity.org/projects/findlib.html) and a basic Unix-like environment with GNU Make.  In order to run the tests you'll also need [OUnit](http://ounit.forge.ocamlcore.org/).
 
+##### <a name="distribution-specific-dep"/> Debian and derivatives - Ubuntu, Mint, etc.
+
+You'll need [pkg-config](https://packages.debian.org/sid/pkg-config).
+
+##### Fedora 
+
+You'll need [redhat-rpm-config](https://apps.fedoraproject.org/packages/redhat-rpm-config).
 
 #### <a name="libffi-install"/> How should I install libffi on Mac OS X?
 

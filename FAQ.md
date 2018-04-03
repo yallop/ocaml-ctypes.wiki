@@ -196,16 +196,11 @@ There are a number of options available; which one is best depends on your situa
 
   In order to avoid [problems with the garbage collector](#garbage-collection), `string` copies OCaml strings into immovable storage when passing them to C.  The copying means that it's unlikely that you'll run into unexpected interactions with the GC, but makes `string` unsuitable for binding to C functions that write into the string, or for cases where performance is critical.
 
-2. The second alternative is to use [`ocaml_string`](http://ocamllabs.github.io/ocaml-ctypes/Ctypes.html#VALocaml_string):
+When the memory is owned by C code -- for example, when a C function passes a struct to OCaml with fields already initialized -- then using the `string` view works well: reading a string field creates an OCaml copy, which persists as long as needed.
 
-  ```ocaml
-  let puts = foreign "puts"
-     (ocaml_string @-> returning int)
-  ```
+However, when things are the other way round -- i.e. when you're creating or initializing the struct in OCaml before passing it to C -- then the string view isn't a good choice, because there's no way to manage the lifetime of the C copy of the OCaml string that's written to the struct field.
 
-  The `ocaml_string` descriptor acts very much like `string`, except that no copying takes place; instead, `ocaml_string` passes a pointer into the OCaml heap directly to C.  This behaviour is more appropriate for binding C functions that write into the string, but there are a number of caveats.  If the garbage collector runs between the time that you pass the pointer to C and the time that C accesses the memory then the accesses may be invalid.  More concretely, you must be confident that the C code doesn't capture the passed pointer to be accessed later and that no OCaml code can run during the C call.  More concretely, `ocaml_string` is unsuitable for binding to functions that [call back into OCaml](#passing-ocaml-functions-to-c), or that [release the runtime lock](http://caml.inria.fr/pub/docs/manual-ocaml-400/manual033.html#htoc293).  The introduction of [multicore](http://www.cl.cam.ac.uk/~sd601/multicore.md) is likely to introduce further subtleties.
-
-3. A third alternative is to use [Bigarrays](#bigarrays):
+2. A second alternative is to use [Bigarrays](#bigarrays):
 
   ```ocaml
   let puts_ = foreign "puts"
@@ -215,7 +210,7 @@ There are a number of options available; which one is best depends on your situa
 
   Bigarray values are stored outside the OCaml heap, so there's no possibility of the garbage collector unexpectedly moving the memory around.  There isn't any support in the standard library for converting between strings and bigarrays.  However, [Core's bigstring module](https://ocaml.janestreet.com/ocaml-core/latest/doc/core/Bigstring.html) has conversion functions that may make interoperability easier.
 
-4. A fourth alternative is to use [CArray](http://ocamllabs.github.io/ocaml-ctypes/Ctypes.CArray.html):
+3. A third alternative is to use [CArray](http://ocamllabs.github.io/ocaml-ctypes/Ctypes.CArray.html):
 
   ```ocaml
   let puts_ = foreign "puts"
@@ -224,6 +219,15 @@ There are a number of options available; which one is best depends on your situa
   ```
 
   As with bigarrays, `CArray` values are stored outside the OCaml heap.  For code that deals strings, or other arrays of primitive types, `CArray` offers few advantages over bigarrays; its real benefits are seen in more complex situations involving arrays of structs, pointers, or other non-arithmetic types.
+
+4. The final alternative is to use [`ocaml_string`](http://ocamllabs.github.io/ocaml-ctypes/Ctypes.html#VALocaml_string):
+
+  ```ocaml
+  let puts = foreign "puts"
+     (ocaml_string @-> returning int)
+  ```
+
+  The `ocaml_string` descriptor acts very much like `string`, except that no copying takes place; instead, `ocaml_string` passes a pointer into the OCaml heap directly to C.  This behaviour is more appropriate for binding C functions that write into the string, but there are a number of caveats.  If the garbage collector runs between the time that you pass the pointer to C and the time that C accesses the memory then the accesses may be invalid.  More concretely, you must be confident that the C code doesn't capture the passed pointer to be accessed later and that no OCaml code can run during the C call.  More concretely, `ocaml_string` is unsuitable for binding to functions that [call back into OCaml](#passing-ocaml-functions-to-c), or that [release the runtime lock](http://caml.inria.fr/pub/docs/manual-ocaml-400/manual033.html#htoc293).  The introduction of [multicore](http://www.cl.cam.ac.uk/~sd601/multicore.md) is likely to introduce further subtleties.
 
 #### <a name="null-pointers"/> How can I deal with null pointers?
 #### <a name="bigarrays"/> Does ctypes support bigarrays?

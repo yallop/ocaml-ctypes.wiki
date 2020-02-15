@@ -187,7 +187,7 @@ The [ctypes OPAM page](https://opam.ocaml.org/packages/ctypes/) lists a number o
 
 There are a number of options available; which one is best depends on your situation.  Let's consider the standard C `puts` function as an example.
 
-1. The easiest approach is to use the [`string`](http://ocamllabs.github.io/ocaml-ctypes/Ctypes.html#VALstring) type descriptor, which converts between OCaml strings and `char *`:
+1. The easiest approach is to use the [`string`](http://ocamllabs.io/ocaml-ctypes/Ctypes_types.TYPE.html#VALstring) type descriptor, which converts between OCaml strings and `char *`:
 
   ```ocaml
   let puts = foreign "puts"

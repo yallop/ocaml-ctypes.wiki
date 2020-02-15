@@ -178,7 +178,7 @@ If you find a bug, or would like to propose or contribute a new feature, please 
 
 #### <a name="who-using"/> Who is using ctypes?
 
-The [ctypes OPAM page](http://opam.ocaml.org/packages/ctypes/ctypes.0.2.3/) lists a number of packages that use ctypes.
+The [ctypes OPAM page](https://opam.ocaml.org/packages/ctypes/) lists a number of packages that use ctypes.
 
 ## Questions about C types
 
